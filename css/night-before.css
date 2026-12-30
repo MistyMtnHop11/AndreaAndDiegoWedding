@@ -1,0 +1,90 @@
+/* ========================================================
+   THE NIGHT BEFORE
+========================================================= */
+#nightBefore {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: #1b2745; /* matches the painted sky */
+    color: #dfd9c9;
+    text-align: center;
+}
+
+.night-text {
+    padding: clamp(1.75rem, 4vh, 4rem) 1.5rem 0.75rem;
+}
+
+.night-title {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1.1;
+}
+
+.night-events {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 900px;
+    margin: clamp(0.75rem, 2vh, 1.75rem) auto 0;
+}
+
+.night-event { padding: 0 1.5rem; }
+
+.night-event + .night-event { border-left: 1px solid rgba(232, 185, 106, 0.45); }
+
+.night-event h2 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+    line-height: 1.2;
+}
+
+.night-event p {
+    margin: 0.35rem 0 0;
+    font-family: 'Neue Montreal', sans-serif;
+    font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+    line-height: 1.4;
+}
+
+.night-event .night-time { color: #e8b96a; }
+
+/* Fills whatever height the text leaves */
+.night-image {
+    display: block;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 50vh;
+    min-height: 50svh;
+    object-fit: cover;
+    object-position: 50% 60%; /* left-right, up-down */
+    -webkit-mask-image: linear-gradient(transparent, #000 10%);
+    mask-image: linear-gradient(transparent, #000 10%);
+}
+
+/* Wheat hamburger on the navy sky */
+.night-before-page .menu-toggle span { background: #dfd9c9; }
+
+@media (max-width: 767px) {
+    .night-title { font-size: 8vw; } /* clears the hamburger */
+    .night-events {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .night-event { padding: 0; }
+    .night-event + .night-event {
+        border-left: 0;
+        border-top: 1px solid rgba(232, 185, 106, 0.45);
+        padding-top: 1rem;
+    }
+    .night-image {
+        object-position: 55% 60%; /* keeps the clock centered */
+        min-height: 42vh;
+        min-height: 42svh;
+    }
+}
+
+/* No scroll bar unless the content needs it */
+.night-before-page { overflow-y: auto; }
